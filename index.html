@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids Dictation Practice</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Dictation Practice</h1>
+            <p>Learn spelling by listening and typing!</p>
+        </header>
+
+        <main>
+            <!-- Word Management Section -->
+            <section class="word-manager">
+                <h2>📝 Add Your Words</h2>
+                <div class="input-group">
+                    <input type="text" id="newWord" placeholder="Enter a word to practice" maxlength="50">
+                    <button id="addWordBtn" class="btn btn-primary">Add Word</button>
+                </div>
+                
+                <div class="preset-lists">
+                    <h3>Quick Start - Choose a Category:</h3>
+                    <div class="preset-buttons">
+                        <button class="btn btn-preset" onclick="app.loadPresetList('animals')">🐾 Animals</button>
+                        <button class="btn btn-preset" onclick="app.loadPresetList('food')">🍽️ Food</button>
+                        <button class="btn btn-preset" onclick="app.loadPresetList('fruits')">🍎 Fruits</button>
+                        <button class="btn btn-preset" onclick="app.loadPresetList('vegetables')">🥕 Vegetables</button>
+                        <button class="btn btn-preset" onclick="app.loadPresetList('objects')">🏠 Objects</button>
+                        <button class="btn btn-preset" onclick="app.loadPresetList('nature')">🌳 Nature</button>
+                        <button class="btn btn-preset" onclick="app.loadPresetList('colors')">🌈 Colors</button>
+                        <button class="btn btn-preset" onclick="app.loadPresetList('body')">👤 Body Parts</button>
+                        <button class="btn btn-preset" onclick="app.loadPresetList('transport')">🚗 Transport</button>
+                        <button class="btn btn-preset" onclick="app.loadPresetList('school')">📚 School</button>
+                    </div>
+                </div>
+                
+                <div class="word-list">
+                    <h3>Your Word List:</h3>
+                    <ul id="wordList"></ul>
+                    <div class="list-actions" style="margin-top: 15px;">
+                        <button id="clearAllBtn" class="btn btn-warning" style="display: none;">Clear All Words</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Practice Section -->
+            <section class="practice-section">
+                <h2>🎧 Practice Time!</h2>
+                
+                <div class="practice-controls">
+                    <button id="startPracticeBtn" class="btn btn-success">Start Practice</button>
+                    <button id="nextWordBtn" class="btn btn-secondary" style="display: none;">Next Word</button>
+                </div>
+
+                <div class="practice-area" id="practiceArea" style="display: none;">
+                    <div class="current-word-display">
+                        <div class="word-photo-container">
+                            <img id="wordPhoto" class="word-photo" src="" alt="Word illustration" style="display: none;">
+                            <div class="photo-loading" id="photoLoading" style="display: none;">📸 Loading image...</div>
+                        </div>
+                        <h3>Listen and type the word:</h3>
+                        <button id="playWordBtn" class="btn btn-audio">🔊 Play Word</button>
+                        <button id="repeatWordBtn" class="btn btn-audio">🔁 Repeat</button>
+                    </div>
+
+                    <div class="spelling-input">
+                        <input type="text" id="spellingInput" placeholder="Type what you heard..." autocomplete="off">
+                        <button id="checkSpellingBtn" class="btn btn-primary">Check Spelling</button>
+                    </div>
+
+                    <div class="feedback" id="feedback"></div>
+                </div>
+
+                <div class="progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p id="progressText">Words practiced: 0 / 0</p>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h2>🎉 Great Job!</h2>
+                <div id="resultsContent"></div>
+                <button id="restartBtn" class="btn btn-success">Practice Again</button>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
